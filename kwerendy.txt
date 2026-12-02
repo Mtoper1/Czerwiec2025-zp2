@@ -1,0 +1,18 @@
+SELECT *
+FROM opony
+ORDER BY cena ASC
+LIMIT 10;
+
+SELECT producent, model, sezon, cena
+FROM opony
+WHERE nr_kat = 9;
+
+SELECT zamowienie.id_zam, zamowienie.ilosc, opony.model, opony.cena
+FROM zamowienie
+JOIN opony ON zamowienie.nr_kat = opony.nr_kat
+ORDER BY RAND()
+LIMIT 1;
+
+UPDATE opony
+SET cena = cena * 0.75
+WHERE sezon = 'letnia';
